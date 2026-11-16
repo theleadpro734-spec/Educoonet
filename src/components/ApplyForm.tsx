@@ -371,9 +371,13 @@ export function ApplyForm({
       cedula_rep_url: form.cedula_rep_url || null,
     };
 
+    const insertPayload = { ...applicationPayload, status: 'pendiente' as const };
+    if (!isLocalUser && user?.id) {
+      insertPayload.user_id = user.id;
+    }
     const { data: savedApp, error: dbError } = application
       ? await supabase.from('applications').update(applicationPayload).eq('id', application.id).select('id').maybeSingle()
-      : await supabase.from('applications').insert({ ...applicationPayload, status: 'pendiente' }).select('id').maybeSingle();
+      : await supabase.from('applications').insert(insertPayload).select('id').maybeSingle();
     const insertedApp = savedApp;
 
     if (dbError || !insertedApp) {

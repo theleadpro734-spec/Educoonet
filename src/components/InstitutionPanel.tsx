@@ -329,7 +329,7 @@ function ApplicationsListView({
               onClick={() => setFilterStatus(filter.id)}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all whitespace-nowrap ${
                 filterStatus === filter.id
-                  ? 'bg-slate-900 text-white shadow-lg'
+                  ? 'bg-brand-900 text-white shadow-lg'
                   : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
               }`}
             >
@@ -444,7 +444,7 @@ function ApplicationsListView({
                           <div className="flex items-center gap-2 flex-wrap">
                             <button
                               onClick={() => setDetailApp(app)}
-                              className="flex items-center gap-1.5 px-3 py-2 bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium rounded-lg transition-colors"
+                              className="flex items-center gap-1.5 px-3 py-2 bg-brand-900 hover:bg-brand-800 text-white text-sm font-medium rounded-lg transition-colors"
                             >
                               <Eye className="w-4 h-4" />
                               Ver Detalle
@@ -583,7 +583,7 @@ function SettingsView({
             </p>
             <button
               onClick={onExit}
-              className="w-full py-3 bg-slate-900 hover:bg-slate-800 text-white font-medium rounded-xl transition-colors flex items-center justify-center gap-2"
+              className="w-full py-3 bg-brand-900 hover:bg-brand-800 text-white font-medium rounded-xl transition-colors flex items-center justify-center gap-2"
             >
               <LogOut className="w-5 h-5" />
               Salir del Panel

@@ -183,7 +183,7 @@ export function InstitutionProfile({ onExit }: InstitutionProfileProps) {
                 <button
                   onClick={handleSave}
                   disabled={saving}
-                  className="flex items-center gap-2 px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white font-medium rounded-xl transition-colors disabled:opacity-50"
+                  className="flex items-center gap-2 px-4 py-2 bg-brand-900 hover:bg-brand-800 text-white font-medium rounded-xl transition-colors disabled:opacity-50"
                 >
                   <Save className="w-4 h-4" />
                   {saving ? 'Guardando...' : 'Guardar'}
@@ -192,7 +192,7 @@ export function InstitutionProfile({ onExit }: InstitutionProfileProps) {
             ) : (
               <button
                 onClick={() => setEditMode(true)}
-                className="flex items-center gap-2 px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white font-medium rounded-xl transition-colors"
+                className="flex items-center gap-2 px-4 py-2 bg-brand-900 hover:bg-brand-800 text-white font-medium rounded-xl transition-colors"
               >
                 <Edit3 className="w-4 h-4" />
                 Editar
@@ -266,7 +266,7 @@ export function InstitutionProfile({ onExit }: InstitutionProfileProps) {
                   <button
                     onClick={() => logoInputRef.current?.click()}
                     disabled={uploadingLogo}
-                    className="absolute bottom-0 right-0 p-2 bg-slate-900 text-white rounded-xl shadow-lg hover:bg-slate-800 transition-colors disabled:opacity-60"
+                    className="absolute bottom-0 right-0 p-2 bg-brand-900 text-white rounded-xl shadow-lg hover:bg-brand-800 transition-colors disabled:opacity-60"
                   >
                     {uploadingLogo ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
                   </button>
@@ -447,8 +447,8 @@ export function InstitutionProfile({ onExit }: InstitutionProfileProps) {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-purple-50 flex items-center justify-center flex-shrink-0">
-                    <Globe className="w-5 h-5 text-purple-600" />
+                  <div className="w-10 h-10 rounded-xl bg-cyan-50 flex items-center justify-center flex-shrink-0">
+                    <Globe className="w-5 h-5 text-cyan-700" />
                   </div>
                   <div className="flex-1 min-w-0">
                     {editMode ? (

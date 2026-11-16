@@ -186,7 +186,7 @@ export function NotificationsView({ onBack, onNavigate }: NotificationsViewProps
               onClick={() => setFilter(tab.id)}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all ${
                 filter === tab.id
-                  ? 'bg-slate-900 text-white shadow-lg'
+                  ? 'bg-brand-900 text-white shadow-lg'
                   : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
               }`}
             >

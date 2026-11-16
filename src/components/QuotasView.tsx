@@ -371,7 +371,7 @@ export function QuotasView({ institutionId, applications, onBack }: QuotasViewPr
               onClick={() => setSection(tab.id)}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all whitespace-nowrap ${
                 section === tab.id
-                  ? 'bg-slate-900 text-white shadow-lg'
+                  ? 'bg-brand-900 text-white shadow-lg'
                   : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
               }`}
             >

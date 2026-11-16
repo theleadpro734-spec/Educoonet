@@ -470,7 +470,7 @@ export function InstitutionDashboard({
                   active ? 'text-brand-600' : 'text-slate-400 hover:text-slate-700'
                 }`}
               >
-                <div className={`relative p-1.5 rounded-xl transition-all ${active ? 'bg-violet-600/10' : ''}`}>
+                <div className={`relative p-1.5 rounded-xl transition-all ${active ? 'bg-brand-100' : ''}`}>
                   <item.icon className="w-5 h-5" />
                   {item.badge !== undefined && item.badge > 0 && (
                     <span className="absolute -top-0.5 -right-0.5 w-4 h-4 bg-brand-600 text-white rounded-full flex items-center justify-center text-[9px] font-bold">
@@ -478,7 +478,7 @@ export function InstitutionDashboard({
                     </span>
                   )}
                 </div>
-                <span className={`text-[9px] font-semibold leading-tight ${active ? 'text-violet-600' : ''}`}>{item.label}</span>
+                <span className={`text-[9px] font-semibold leading-tight ${active ? 'text-brand-600' : ''}`}>{item.label}</span>
               </button>
             );
           })}
@@ -563,7 +563,7 @@ function ApplicationRow({
                 {style.label}
               </span>
               <div className="flex flex-wrap items-center gap-1.5">
-                <button onClick={onViewDetail} className="flex items-center gap-1.5 px-3 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium rounded-lg transition-all btn-spring">
+                <button onClick={onViewDetail} className="flex items-center gap-1.5 px-3 py-2 bg-brand-900 hover:bg-brand-800 text-white text-xs font-medium rounded-lg transition-all btn-spring">
                   <Eye className="w-3.5 h-3.5" />
                   <span className="hidden sm:inline">Ver Detalle</span>
                 </button>

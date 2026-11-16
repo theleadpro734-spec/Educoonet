@@ -497,9 +497,9 @@ export function StudentDashboard({
               <button
                 key={item.id}
                 onClick={() => handleTabChange(item.id)}
-                className={`flex flex-1 flex-col items-center gap-1 py-2 px-1 rounded-xl transition-all btn-spring ${active ? 'text-violet-600' : 'text-slate-400 hover:text-slate-700'}`}
+                className={`flex flex-1 flex-col items-center gap-1 py-2 px-1 rounded-xl transition-all btn-spring ${active ? 'text-brand-600' : 'text-slate-400 hover:text-slate-700'}`}
               >
-                <div className={`relative p-1.5 rounded-xl transition-all ${active ? 'bg-violet-600/10' : ''}`}>
+                <div className={`relative p-1.5 rounded-xl transition-all ${active ? 'bg-brand-100' : ''}`}>
                   <item.icon className="w-5 h-5" />
                   {item.badge !== undefined && item.badge > 0 && (
                     <span className="absolute -top-0.5 -right-0.5 w-4 h-4 bg-brand-600 text-white rounded-full flex items-center justify-center text-[9px] font-bold">
@@ -507,7 +507,7 @@ export function StudentDashboard({
                     </span>
                   )}
                 </div>
-                <span className={`text-[9px] font-semibold leading-tight ${active ? 'text-violet-600' : ''}`}>{item.label}</span>
+                <span className={`text-[9px] font-semibold leading-tight ${active ? 'text-brand-600' : ''}`}>{item.label}</span>
               </button>
             );
           })}

@@ -278,7 +278,7 @@ export function MessagingView({
                     key={app.id}
                     onClick={() => setSelectedApp(app)}
                     className={`w-full text-left p-4 hover:bg-brand-50/50 transition-colors relative ${
-                      selectedApp?.id === app.id ? 'bg-brand-50 border-l-[3px] border-violet-600' : ''
+                      selectedApp?.id === app.id ? 'bg-brand-50 border-l-[3px] border-brand-600' : ''
                     }`}
                   >
                     {unread > 0 && (

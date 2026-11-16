@@ -45,8 +45,9 @@ interface AuthContextValue {
   isInstitution: boolean;
   institution: InstitutionInfo | null;
   signOut: () => Promise<void>;
-  linkToEmail: (email: string, password: string) => Promise<{ error: string | null }>;
-  linkToGoogle: () => Promise<{ error: string | null }>;
+  signUpWithEmail: (email: string, password: string) => Promise<{ error: string | null; needsConfirmation: boolean }>;
+  signInWithEmail: (email: string, password: string) => Promise<{ error: string | null }>;
+  signInWithGoogle: () => Promise<{ error: string | null }>;
   signInInstitution: (email: string, password: string) => Promise<{ error: string | null }>;
   refreshInstitution: () => Promise<void>;
 }
@@ -58,22 +59,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
   const [institution, setInstitution] = useState<InstitutionInfo | null>(null);
   const [localUser, setLocalUser] = useState<{ id: string; email: string } | null>(null);
-
-  const ensureAnonymous = useCallback(async () => {
-    try {
-      const { data } = await supabase.auth.getUser();
-      if (!data.user) {
-        const { error } = await supabase.auth.signInAnonymously();
-        if (error) {
-          const local = getOrCreateLocalUser();
-          setLocalUser(local);
-        }
-      }
-    } catch {
-      const local = getOrCreateLocalUser();
-      setLocalUser(local);
-    }
-  }, []);
 
   const refreshInstitution = useCallback(async () => {
     const { data: userData } = await supabase.auth.getUser();
@@ -108,9 +93,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (data.session) {
         refreshInstitution().finally(() => { if (mounted) setLoading(false); });
       } else {
-        ensureAnonymous()
-          .catch(() => {})
-          .finally(() => { if (mounted) setLoading(false); });
+        const local = getOrCreateLocalUser();
+        setLocalUser(local);
+        setLoading(false);
       }
     }).catch(() => {
       if (mounted) {
@@ -128,7 +113,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           await refreshInstitution();
         } else {
           setInstitution(null);
-          await ensureAnonymous().catch(() => {});
+          const local = getOrCreateLocalUser();
+          setLocalUser(local);
         }
       })();
     });
@@ -138,7 +124,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       clearTimeout(timeout);
       listener.subscription.unsubscribe();
     };
-  }, [ensureAnonymous, refreshInstitution]);
+  }, [refreshInstitution]);
 
   const signOut = useCallback(async () => {
     await supabase.auth.signOut();
@@ -149,34 +135,27 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setLocalUser(local);
   }, []);
 
-  const linkToEmail = useCallback(async (email: string, password: string): Promise<{ error: string | null }> => {
-    const { data: userData } = await supabase.auth.getUser();
-    if (!userData.user || !userData.user.is_anonymous) {
-      return { error: 'Solo puedes vincular una cuenta desde una sesion anonima.' };
-    }
-    const { error } = await supabase.auth.updateUser({
-      email,
-      password,
-    });
-    if (error) {
-      return { error: error.message };
-    }
-    return { error: null };
+  const signUpWithEmail = useCallback(async (email: string, password: string): Promise<{ error: string | null; needsConfirmation: boolean }> => {
+    const normalizedEmail = email.trim().toLowerCase();
+    const { error } = await supabase.auth.signUp({ email: normalizedEmail, password });
+    if (error) return { error: error.message, needsConfirmation: false };
+    const { data: sessionData } = await supabase.auth.getSession();
+    const hasRealSession = !!sessionData.session && sessionData.session.user.is_anonymous !== true;
+    return { error: null, needsConfirmation: !hasRealSession };
   }, []);
 
-  const linkToGoogle = useCallback(async (): Promise<{ error: string | null }> => {
-    const { data: userData } = await supabase.auth.getUser();
-    if (!userData.user || !userData.user.is_anonymous) {
-      return { error: 'Solo puedes vincular una cuenta desde una sesion anonima.' };
-    }
-    const { error } = await supabase.auth.linkIdentity({
-      provider: 'google',
-      options: { redirectTo: window.location.origin },
+  const signInWithEmail = useCallback(async (email: string, password: string): Promise<{ error: string | null }> => {
+    const { error } = await supabase.auth.signInWithPassword({
+      email: email.trim().toLowerCase(),
+      password,
     });
-    if (error) {
-      return { error: error.message };
-    }
-    return { error: null };
+    return { error: error ? error.message : null };
+  }, []);
+
+  const signInWithGoogle = useCallback(async (): Promise<{ error: string | null }> => {
+    const redirectTo = window.location.origin;
+    const { error } = await supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo } });
+    return { error: error ? error.message : null };
   }, []);
 
   const signInInstitution = useCallback(async (email: string, password: string): Promise<{ error: string | null }> => {
@@ -233,8 +212,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         isInstitution,
         institution,
         signOut,
-        linkToEmail,
-        linkToGoogle,
+        signUpWithEmail,
+        signInWithEmail,
+        signInWithGoogle,
         signInInstitution,
         refreshInstitution,
       }}

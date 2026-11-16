@@ -5,6 +5,7 @@ import { AdminPanel } from './components/AdminPanel';
 import { TeamAdminLogin } from './components/TeamAdminLogin';
 import { InstitutionAccessPage } from './components/InstitutionAccessPage';
 import { OnboardingTutorial } from './components/OnboardingTutorial';
+import { StudentAuthPage } from './components/StudentAuthPage';
 import { LandingPage } from './components/LandingPage';
 import { EduConnetLogo } from './components/EduConnetLogo';
 import { supabase } from './lib/supabase';
@@ -12,11 +13,11 @@ import { useAuth } from './lib/auth';
 import { X, GraduationCap, ArrowRight, FlaskConical } from 'lucide-react';
 import { AdminAccount } from './types';
 
-type View = 'institution' | 'student' | 'admin' | 'role-select' | 'landing';
+type View = 'institution' | 'student' | 'student-auth' | 'admin' | 'role-select' | 'landing';
 
 function App() {
   const [route, setRoute] = useState(window.location.pathname);
-  const { loading, isInstitution, signOut } = useAuth();
+  const { loading, session, isInstitution, signOut } = useAuth();
   const [view, setView] = useState<View>('landing');
   const [adminUser, setAdminUser] = useState<AdminAccount | null>(null);
   const [adminChecked, setAdminChecked] = useState(false);
@@ -55,6 +56,12 @@ function App() {
       setView('institution');
     }
   }, [loading, isInstitution]);
+
+  useEffect(() => {
+    if (!loading && session && session.user.is_anonymous !== true && !isInstitution) {
+      setView('student');
+    }
+  }, [loading, session, isInstitution]);
 
   // Verify admin session server-side when the /equipo-admin route is accessed
   useEffect(() => {
@@ -144,11 +151,17 @@ function App() {
     );
   }
 
+  if (view === 'student-auth') {
+    return (
+      <StudentAuthPage onBack={() => setView('landing')} onSuccess={() => setView('student')} />
+    );
+  }
+
   if (view === 'student') {
     return (
       <div>
         {showBetaBanner && <BetaBanner onDismiss={dismissBetaBanner} />}
-        <StudentPanel onExit={() => setView('landing')} />
+        <StudentPanel onExit={() => setView('landing')} onOpenAuth={() => setView('student-auth')} />
       </div>
     );
   }
@@ -206,7 +219,7 @@ function App() {
   }
 
   return (
-    <LandingPage onEnterStudent={() => setView('student')} />
+    <LandingPage onEnterStudent={() => setView('student')} onSignIn={() => setView('student-auth')} />
   );
 }
 

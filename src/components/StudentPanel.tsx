@@ -9,9 +9,9 @@ import { StudentDashboard } from './StudentDashboard';
 import { MessagingView } from './MessagingView';
 import { ApplyForm } from './ApplyForm';
 import { NotificationsView } from './NotificationsView';
-import { LinkAccountModal } from './LinkAccountModal';
 
 interface StudentPanelProps {
+  onOpenAuth: () => void;
   onExit: () => void;
 }
 
@@ -24,7 +24,7 @@ type View =
   | 'institution'
   | 'settings';
 
-export function StudentPanel({ onExit }: StudentPanelProps) {
+export function StudentPanel({ onExit, onOpenAuth }: StudentPanelProps) {
   const { user, isAnonymous, isLocalUser, signOut } = useAuth();
   const [view, setView] = useState<View>('dashboard');
   const [institutions, setInstitutions] = useState<Institution[]>([]);
@@ -33,7 +33,6 @@ export function StudentPanel({ onExit }: StudentPanelProps) {
   const [selectedApplicationId, setSelectedApplicationId] = useState<string | undefined>(undefined);
   const [unreadMessages, setUnreadMessages] = useState(0);
   const [refreshKey, setRefreshKey] = useState(0);
-  const [showLinkModal, setShowLinkModal] = useState(false);
   const [editingApplication, setEditingApplication] = useState<Application | undefined>(undefined);
   const [nearby, setNearby] = useState<NearbyInstitution[]>([]);
   const [locState, setLocState] = useState<'idle' | 'locating' | 'denied'>('idle');
@@ -243,7 +242,7 @@ export function StudentPanel({ onExit }: StudentPanelProps) {
         isLocal={isLocal}
         onBack={() => setView('dashboard')}
         onExit={async () => { await signOut(); onExit(); }}
-        onLinkAccount={() => setShowLinkModal(true)}
+        onLinkAccount={onOpenAuth}
       />
     );
   }
@@ -271,9 +270,6 @@ export function StudentPanel({ onExit }: StudentPanelProps) {
         locState={locState}
         onLocate={locateNearby}
       />
-      {showLinkModal && (
-        <LinkAccountModal onClose={() => setShowLinkModal(false)} />
-      )}
     </>
   );
 }
@@ -544,7 +540,7 @@ function StudentSettingsView({
           </p>
           <button
             onClick={onExit}
-            className="w-full py-3.5 bg-slate-900 hover:bg-slate-800 text-white font-medium rounded-xl transition-colors flex items-center justify-center gap-2"
+            className="w-full py-3.5 bg-brand-900 hover:bg-brand-800 text-white font-medium rounded-xl transition-colors flex items-center justify-center gap-2"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>
             Cerrar Sesion

@@ -18,6 +18,7 @@ import { useEffect, useState } from 'react';
 
 interface LandingPageProps {
   onEnterStudent: () => void;
+  onSignIn: () => void;
 }
 
 const NAV_LINKS = [
@@ -48,7 +49,7 @@ const STATS = [
   { icon: Building2, value: '1', label: 'Institucion asociada' },
 ];
 
-export function LandingPage({ onEnterStudent }: LandingPageProps) {
+export function LandingPage({ onEnterStudent, onSignIn }: LandingPageProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -86,6 +87,14 @@ export function LandingPage({ onEnterStudent }: LandingPageProps) {
 
             <div className="hidden md:flex items-center gap-3">
               <button
+                onClick={onSignIn}
+                className={`px-4 py-2.5 text-sm font-semibold rounded-xl transition-colors ${
+                  scrolled ? 'text-brand-700 hover:bg-brand-50' : 'text-white hover:bg-white/10'
+                }`}
+              >
+                Iniciar sesion
+              </button>
+              <button
                 onClick={onEnterStudent}
                 className="inline-flex items-center gap-2 px-5 py-2.5 bg-cyan-400 hover:bg-cyan-300 text-brand-900 text-sm font-bold rounded-xl transition-all shadow-lg shadow-cyan-500/20 hover:-translate-y-0.5"
               >
@@ -119,6 +128,12 @@ export function LandingPage({ onEnterStudent }: LandingPageProps) {
               </a>
             ))}
             <button
+              onClick={() => { setMenuOpen(false); onSignIn(); }}
+              className="w-full mt-2 px-5 py-3 border border-brand-200 text-brand-700 hover:bg-brand-50 text-sm font-semibold rounded-xl transition-colors"
+            >
+              Iniciar sesion
+            </button>
+            <button
               onClick={() => { setMenuOpen(false); onEnterStudent(); }}
               className="w-full mt-2 px-5 py-3 bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold rounded-xl transition-colors"
             >
@@ -131,7 +146,7 @@ export function LandingPage({ onEnterStudent }: LandingPageProps) {
       {/* Hero */}
       <section className="relative bg-brand-900 text-white overflow-hidden">
         <div className="absolute -top-40 -right-40 w-[560px] h-[560px] bg-brand-600/50 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-1/3 w-96 h-96 bg-violet-500/15 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 left-1/3 w-96 h-96 bg-cyan-400/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative max-w-7xl mx-auto px-5 sm:px-8 pt-36 pb-40 lg:pt-44 lg:pb-52 grid lg:grid-cols-12 gap-14 items-center">
           <div className="lg:col-span-6 animate-fade-in">
@@ -279,8 +294,8 @@ export function LandingPage({ onEnterStudent }: LandingPageProps) {
               className="w-full h-[380px] lg:h-[460px] object-cover rounded-3xl"
             />
             <div className="absolute -top-5 -right-5 hidden sm:flex items-center gap-3 bg-white rounded-2xl shadow-xl border border-brand-100 px-5 py-4">
-              <div className="w-10 h-10 bg-violet-50 rounded-xl flex items-center justify-center">
-                <ShieldCheck className="w-5 h-5 text-violet-600" />
+              <div className="w-10 h-10 bg-cyan-50 rounded-xl flex items-center justify-center">
+                <ShieldCheck className="w-5 h-5 text-brand-600" />
               </div>
               <div>
                 <p className="text-sm font-bold text-brand-900">Acceso seguro</p>
